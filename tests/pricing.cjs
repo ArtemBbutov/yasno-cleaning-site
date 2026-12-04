@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const { calculate } = require('../pricing.js');
+assert.equal(calculate('regular',50).total,3500,'50 м²: базовый расчёт');
+assert.equal(calculate('regular',20).total,2800,'Минимальная стоимость заказа');
+assert.equal(calculate('regular',50,['oven','fridge','windows']).total,6100,'Сумма всех допуслуг');
+assert.equal(calculate('deep',60).total,9000,'Генеральная: тариф из прайса');
+assert.equal(calculate('renovation',80).total,14400,'После ремонта: тариф из прайса');
+assert.equal(calculate('office',100,['oven']).total,6800,'Расчёт для бизнеса');
+assert.equal(calculate('regular',50,['oven','oven','unknown']).total,4300,'Нет повторных и неизвестных доплат');
+assert.equal(calculate('regular',999).area,300,'Верхний предел площади');
+assert.equal(calculate('regular',-10).area,20,'Нижний предел площади');
+assert.equal(calculate('regular','').total,2800,'Пустое поле не даёт NaN');
+assert.equal(calculate('regular','abc').area,20,'Некорректная площадь');
+assert.equal(calculate('unknown',50).total,3500,'Неизвестный вид уборки');
+assert.equal(calculate('toString',50).total,3500,'Имена из прототипа не являются услугами');
+console.log('13 pricing checks passed');
